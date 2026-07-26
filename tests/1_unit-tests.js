@@ -7,21 +7,25 @@
 *
 */
 
-import Player from '../public/Player.mjs';
-import Collectible from '../public/Collectible.mjs';
 const chai = require('chai');
 const assert = chai.assert;
 const { JSDOM } = require('jsdom');
 
-suite('Unit Tests', () => {
-  suiteSetup(() => {
-    // Mock the DOM for testing and load Solver
-    return JSDOM.fromFile('./views/index.html')
-      .then((dom) => {
+let Player, Collectible;
 
-        global.window = dom.window;
-        global.document = dom.window.document;
-      });
+suite('Unit Tests', () => {
+  suiteSetup(async () => {
+    // Mock the DOM for testing
+    const dom = await JSDOM.fromFile('./views/index.html');
+    global.window = dom.window;
+    global.document = dom.window.document;
+    
+    // Load the ES6 modules using dynamic import
+    const PlayerModule = await import('../public/Player.mjs');
+    const CollectibleModule = await import('../public/Collectible.mjs');
+    
+    Player = PlayerModule.default;
+    Collectible = CollectibleModule.default;
   });
 
   suite('Collectible class', () => {
