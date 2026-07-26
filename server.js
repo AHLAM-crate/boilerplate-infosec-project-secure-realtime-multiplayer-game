@@ -32,15 +32,11 @@ app.use(cors({origin : '*'}));
 const server = http.createServer(app);
 const io = socket(server);
 
-app.use(
-  helmet({
-    noSniff: true,
-    xssFilter: true,
-    hidePoweredBy: {
-      setTo: 'PHP 7.4.3',
-    },
-  })
-);
+// Security
+app.use(helmet.hidePoweredBy({ setTo: 'PHP 7.4.3' }));
+app.use(helmet.noSniff());
+app.use(helmet.xssFilter());
+app.use(nocache());
 app.use(nocache());
 // END
 
